@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin - Chilya Lab</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="admin-wrapper">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <img src="assets/logo_chilya.png" alt="Logo" class="logo-img" />
+          <h3>Chilya Lab</h3>
+        </div>
+        <nav class="sidebar-menu">
+          <button
+            class="btn-sidebar active"
+            id="menu-dash"
+            onclick="switchAdminSection('dash')"
+          >
+            📊 Dashboard
+          </button>
+          <button
+            class="btn-sidebar"
+            id="menu-pasien"
+            onclick="switchAdminSection('pasien')"
+          >
+            📋 Data Pasien
+          </button>
+          <button
+            class="btn-sidebar"
+            id="menu-harian"
+            onclick="switchAdminSection('harian')"
+          >
+            📅 Rekap Harian
+          </button>
+          <button
+            class="btn-sidebar"
+            id="menu-bulanan"
+            onclick="switchAdminSection('bulanan')"
+          >
+            📆 Rekap Bulanan
+          </button>
+          <button class="btn-sidebar text-success" onclick="csvExportGlobal()">
+            📥 Download CSV
+          </button>
+          <button
+            class="btn-sidebar text-danger"
+            onclick="location.href = 'index.html'"
+            style="margin-top: auto"
+          >
+            🚪 Logout
+          </button>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <div id="sec-dash" class="admin-card">
+          <h2>📊 Dashboard Ringkasan</h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span id="stat-hari-ini" class="v-num">0</span
+              ><span>Pasien Hari Ini</span>
+            </div>
+            <div class="stat-box">
+              <span id="stat-bulan-ini" class="v-num">0</span
+              ><span>Pasien Bulan Ini</span>
+            </div>
+            <div class="stat-box">
+              <span id="stat-dok" class="v-num">0</span
+              ><span>Total Konsultasi</span>
+            </div>
+            <div class="stat-box">
+              <span id="stat-lab" class="v-num">0</span
+              ><span>Pemeriksaan Langsung</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="sec-pasien" class="admin-card hidden">
+          <h2>📋 Data Master Pasien</h2>
+          <div class="filter-bar">
+            <input
+              type="text"
+              id="search-pasien"
+              placeholder="🔍 Cari nama atau NIK pasien..."
+              oninput="searchPasienTable()"
+            />
+          </div>
+          <div id="table-pasien-wrapper"></div>
+        </div>
+
+        <div id="sec-harian" class="admin-card hidden">
+          <h2>📅 Rekap Pasien Harian</h2>
+          <div class="filter-bar">
+            <input
+              type="date"
+              id="filter-date-input"
+              onchange="renderRekapHarian()"
+            />
+            <button class="btn btn-success" onclick="exportCSVHarian()">
+              📥 Download CSV Harian
+            </button>
+          </div>
+          <div id="rekap-harian-wrapper"></div>
+        </div>
+
+        <div id="sec-bulanan" class="admin-card hidden">
+          <h2>`📆` Rekap Pasien Bulanan</h2>
+          <div class="filter-bar">
+            <input
+              type="month"
+              id="filter-month-input"
+              onchange="renderRekapBulanan()"
+            />
+            <button class="btn btn-success" onclick="exportCSVBulanan()">
+              📥 Download CSV Bulanan
+            </button>
+          </div>
+          <div id="rekap-bulanan-wrapper"></div>
+        </div>
+      </main>
+    </div>
+    <script src="js/app.js"></script>
+    <script>
+      window.onload = initDashboard;
+    </script>
+  </body>
+</html>

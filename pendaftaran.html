@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendaftaran Pasien - Chilya Lab</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="logo-container">
+        <img src="assets/logo_chilya.png" alt="Logo" class="logo-img" />
+        <h1>Pendaftaran Pasien</h1>
+      </div>
+    </header>
+    <main class="container">
+      <div id="step-1" class="card">
+        <h2>STEP 1 — Data Pasien</h2>
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap" />
+        </div>
+        <div class="form-group">
+          <label for="nik">NIK</label>
+          <input type="number" id="nik" placeholder="Masukkan 16 digit NIK" />
+        </div>
+        <div class="form-group">
+          <label for="jk">Jenis Kelamin</label>
+          <select id="jk">
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="alamat">Alamat</label>
+          <textarea
+            id="alamat"
+            rows="3"
+            placeholder="Masukkan alamat lengkap"
+          ></textarea>
+        </div>
+        <div class="form-group">
+          <label for="hp">Nomor HP</label>
+          <input type="tel" id="hp" placeholder="Contoh: 08123456789" />
+        </div>
+        <div class="btn-group">
+          <button
+            class="btn btn-secondary"
+            onclick="location.href = 'index.html'"
+          >
+            Batal
+          </button>
+          <button class="btn btn-primary" onclick="validateStep1()">
+            Next ➡️
+          </button>
+        </div>
+      </div>
+
+      <div id="step-2" class="card hidden">
+        <h2>STEP 2 — Pilih Layanan</h2>
+        <div class="form-group">
+          <label for="layanan">Jenis Layanan</label>
+          <select id="layanan" onchange="handleLayananChange()">
+            <option value="periksa">Pemeriksaan Langsung</option>
+            <option value="dokter">Konsultasi Dokter</option>
+          </select>
+        </div>
+
+        <div id="jalur-dokter" class="hidden">
+          <div class="form-group">
+            <label for="dokter">Pilih Dokter</label>
+            <select id="dokter">
+              <optgroup label="Patologi Klinik">
+                <option value="dr. Andini, Sp.PK">dr. Andini, Sp.PK</option>
+                <option value="dr. Bunga, Sp.PK">dr. Bunga, Sp.PK</option>
+                <option value="dr. Citra, Sp.PK">dr. Citra, Sp.PK</option>
+              </optgroup>
+              <optgroup label="Mikrobiologi Klinik">
+                <option value="dr. Dimas, Sp.MK">dr. Dimas, Sp.MK</option>
+                <option value="dr. Eka, Sp.MK">dr. Eka, Sp.MK</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jadwal">Pilih Jadwal</label>
+            <select id="jadwal">
+              <option value="Senin 08.00">Senin 08.00</option>
+              <option value="Senin 09.00">Senin 09.00</option>
+              <option value="Senin 10.00">Senin 10.00</option>
+              <option value="Selasa 08.00">Selasa 08.00</option>
+              <option value="Selasa 09.00">Selasa 09.00</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="jalur-periksa" class="form-group">
+          <label style="margin-bottom: 10px; display: block; font-weight: bold"
+            >Pilih Parameter Pemeriksaan:</label
+          >
+          <details open>
+            <summary>🩸 Hematologi</summary>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" value="Hb" /> Hb</label
+              ><label><input type="checkbox" value="Leukosit" /> Leukosit</label
+              ><label
+                ><input type="checkbox" value="Eritrosit" /> Eritrosit</label
+              ><label
+                ><input type="checkbox" value="Hematokrit" /> Hematokrit</label
+              ><label
+                ><input type="checkbox" value="Trombosit" /> Trombosit</label
+              >
+            </div>
+          </details>
+          <details>
+            <summary>🧫 Imunoserologi</summary>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" value="HIV" /> HIV</label
+              ><label><input type="checkbox" value="Sifilis" /> Sifilis</label
+              ><label><input type="checkbox" value="HBsAg" /> HBsAg</label
+              ><label
+                ><input type="checkbox" value="Anti-HAV" /> Anti-HAV</label
+              >
+            </div>
+          </details>
+          <details>
+            <summary>🧪 Fungsi Ginjal</summary>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" value="Ureum" /> Ureum</label
+              ><label
+                ><input type="checkbox" value="Kreatinin" /> Kreatinin</label
+              ><label
+                ><input type="checkbox" value="Asam Urat" /> Asam Urat</label
+              >
+            </div>
+          </details>
+          <details>
+            <summary>🧪 Fungsi Hati</summary>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" value="SGOT" /> SGOT</label
+              ><label><input type="checkbox" value="SGPT" /> SGPT</label
+              ><label
+                ><input type="checkbox" value="Bilirubin Total" /> Bilirubin
+                Total</label
+              ><label
+                ><input type="checkbox" value="Bilirubin Direk" /> Bilirubin
+                Direk</label
+              >
+            </div>
+          </details>
+          <details>
+            <summary>🔬 Mikrobiologi</summary>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" value="BTA" /> BTA</label>
+            </div>
+          </details>
+          <details>
+            <summary>🏥 MCU</summary>
+            <div class="checkbox-grid">
+              <label
+                ><input type="checkbox" value="MCU Basic" /> MCU Basic</label
+              ><label
+                ><input type="checkbox" value="MCU Standard" /> MCU
+                Standard</label
+              ><label
+                ><input type="checkbox" value="MCU Executive" /> MCU
+                Executive</label
+              >
+            </div>
+          </details>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="backToStep1()">
+            Kembali
+          </button>
+          <button class="btn btn-success" onclick="savePendaftaran()">
+            Konfirmasi Pendaftaran ➡️
+          </button>
+        </div>
+      </div>
+    </main>
+    <script src="js/app.js"></script>
+  </body>
+</html>

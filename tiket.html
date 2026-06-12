@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiket Pendaftaran - Chilya Lab</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  </head>
+  <body class="ticket-body-print">
+    <main class="container">
+      <div class="card ticket-card" id="ticket-content"></div>
+      <div
+        class="btn-group no-print"
+        style="max-width: 500px; margin: 20px auto; padding: 0 20px"
+      >
+        <button
+          class="btn btn-secondary"
+          onclick="location.href = 'index.html'"
+        >
+          Kembali ke Utama
+        </button>
+        <button class="btn btn-success" onclick="cetakTiketPDF()">
+          📄 Cetak PDF
+        </button>
+      </div>
+    </main>
+    <script src="js/app.js"></script>
+    <script>
+      window.onload = loadTiketPage;
+    </script>
+  </body>
+</html>
